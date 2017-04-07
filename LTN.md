@@ -1,1 +1,1 @@
-See [[LocationTable]].
+See [[Location Table]].
