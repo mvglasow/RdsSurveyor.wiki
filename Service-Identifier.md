@@ -1,0 +1,1 @@
+The **Service Identifier (SID)** identifies a TMC service. A TMC service is a network of stations broadcasting TMC messages for the same area and geographical scope, uniquely identified by its combination of Country Code, Location Table Number and Service Identifier.
