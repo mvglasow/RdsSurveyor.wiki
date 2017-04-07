@@ -1,1 +1,1 @@
-Welcome to the RdsSurveyor wiki!
+This wiki contains some information on certain TMC terms and features.
