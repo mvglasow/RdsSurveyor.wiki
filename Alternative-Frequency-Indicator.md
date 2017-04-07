@@ -1,0 +1,1 @@
+The **Alternative Frequency Indicator (AFI)** is a flag that, if set to 1, specifies that all transmitters announced as RDS Alternative Frequencies (AF) carry TMC information, and the receiver can switch to any of those, should it move out of the range of the current transmitter.
