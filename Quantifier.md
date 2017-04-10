@@ -2,4 +2,4 @@
 
 The event table specifies where a quantifier can be used, what its type is and where it appears in the message. The quantifier type determines its length in bits, the unit used for the value and how numbers are encoded. Multiple quantifiers are not possible.
 
-Similar constructs exist for speed limits (label 3) or the length of route affected (label 2). However, unlike regular quantifiers, they can be attached to any event, including events with multiple quantifiers. These are always 5-bit values.
+Similar constructs exist for speed limits (label 3) or the length of route affected (label 2). These are always 5-bit values. Like regular quantifiers, they are specific to an event. However, unlike regular quantifiers, they can be attached to any event, including events with regular quantifiers. At the most, an event can thus have three different parameters: a generic quantifier, a speed limit and the length of the route affected.
