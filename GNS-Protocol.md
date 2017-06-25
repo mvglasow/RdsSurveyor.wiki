@@ -20,7 +20,9 @@ The GNS protocol is a binary protocol. Several versions appear to exist, of whic
 
 The 9830 TMC appears to implement version 2.0, while the TrafficBox FM9 appears to implement version 3.0.
 
-Newer devices appear to be backward compatible with older protocol versions, allowing them to work with older software. The opposite may not be true and depends primarily on the software, not on the device. However, the FM9 reports an error when passed 9830 opcodes at least in some cases.
+Newer devices appear to be backward compatible with older protocol versions, allowing them to work with older software. The opposite may not be true and depends primarily on the software, not on the device.
+
+However, the FM9 reports an error when passed 9830 opcodes (tested with Tune and Scan).
 
 Commands have a fixed length of 5 bytes and begin with 0xFF, followed by the opcode, two bytes of parameters and a repetition of the opcode. Opcodes appear to differ between device generations and/or protocol versions. In the following descriptions, `..` is used as a placeholder for the opcode if it differs between devices.
 
