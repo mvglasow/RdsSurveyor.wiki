@@ -20,9 +20,9 @@ The GNS protocol is a binary protocol. Several versions appear to exist, of whic
 
 The 9830 TMC appears to implement version 2.0, while the TrafficBox FM9 appears to implement version 3.0.
 
-Newer devices appear to be backward compatible with older protocol versions, allowing them to work with older software. The opposite may not be true and depends primarily on the software, not on the device.
+Newer devices appear to be backward compatible with older protocol versions, allowing them to work with older software. The opposite may not be true and depends primarily on the software, not on the device. However, the FM9 reports an error when passed 9830 opcodes at least in some cases.
 
-Commands have a fixed length of 5 bytes and begin with 0xFF, followed by the command, two bytes of parameters and a repetition of the command.
+Commands have a fixed length of 5 bytes and begin with 0xFF, followed by the opcode, two bytes of parameters and a repetition of the opcode. Opcodes appear to differ between device generations and/or protocol versions. In the following descriptions, `..` is used as a placeholder for the opcode if it differs between devices.
 
 Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two kinds of responses are possible:
 * RDS groups: The 8-byte payload contains one RDS group (8 bytes). No information on block errors seems to be transmitted. These are sent unsolicited when a station is received which transmits RDS data.
@@ -66,7 +66,7 @@ Tunes to a different frequency.
 |          |                                 |
 |----------|---------------------------------|
 | Opcode   | `0x73` (FM9), `0x46` (9830)     |
-| Command  | `FF 73 aa bb 73`                |
+| Command  | `FF .. aa bb ..`                |
 | Response | `3F 00 00 .. aa bb cc 00 00 3F` |
 
 `aa` in both the request and response is the channel number. Channels are 100 MHz wide and start at 87.5 MHz (note that this is the same scheme used in RDS). `0xCD` (108.0 MHz) seems to be the upper boundary. `0x00` in theory means 87.5 MHz but is also used for “OFF” (note that in RDS, `0x00` is not a valid channel number).
@@ -82,7 +82,7 @@ Scans the frequency band, starting at the specified frequency, in the specified 
 |          |                                 |
 |----------|---------------------------------|
 | Opcode   | `0x59` (FM9), `0x79` (9830)     |
-| Command  | `FF 59 aa bb 59`                |
+| Command  | `FF .. aa bb ..`                |
 | Response | `3F 00 00 .. 00 6F 6B 00 00 3F` |
 
 `aa` is the start frequency (same as for tuning).
