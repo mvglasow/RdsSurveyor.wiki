@@ -30,6 +30,8 @@ Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two
 
 ## Enable
 
+Enables the device.
+
 |          |                                 |
 |----------|---------------------------------|
 | Opcode   | `0x56`                          |
@@ -47,6 +49,8 @@ Responses observed so far:
 
 ## Disable
 
+Disables the device.
+
 |          |                                 |
 |----------|---------------------------------|
 | Opcode   | `0x53`                          |
@@ -56,6 +60,8 @@ Responses observed so far:
 Parameters for the command always seem to be `78 78`.
 
 ## Tune to frequency
+
+Tunes to a different frequency.
 
 |          |                                 |
 |----------|---------------------------------|
@@ -69,7 +75,9 @@ Parameters for the command always seem to be `78 78`.
 
 `bb cc` in the response indicates whether RDS was received—`01 55` indicates RDS, `00 00` indicates no RDS reception.
 
-## Scan
+## Seek
+
+Scans the frequency band, starting at the specified frequency, in the specified direction, until a station is found which emits RDS data. If a boundary of the frequency band is reached, the scan wraps around. There is no limit on how long a scan can run, i.e. the scan can run indefinitely if no suitable station is received.
 
 |          |                                 |
 |----------|---------------------------------|
@@ -83,7 +91,11 @@ Parameters for the command always seem to be `78 78`.
 
 `6F 6B` is `ok`.
 
+After the immediate response to this command, the device will return scanned frequency responses until it finds a frequency.
+
 ## Scanned frequency
+
+Sent by the tuner while a scan is in progress, once for every frequency which possibly carries a station, until the scan stops at a station.
 
 |          |                                 |
 |----------|---------------------------------|
@@ -91,11 +103,11 @@ Parameters for the command always seem to be `78 78`.
 | Command  | none                            |
 | Response | `3F 00 00 66 aa bb cc 00 00 3F` |
 
-This response is sent unsolicited while a scan is in progress.
-
-Response parameters are the same as in the tuning response.
+Response parameters are the same as in the tuning response (channel and RDS availability).
 
 ## Manufacturer information
+
+Requests a manufacturer identification string from the device.
 
 |          |                                 |
 |----------|---------------------------------|
@@ -111,25 +123,25 @@ Response parameters are the same as in the tuning response.
 
 ## Error
 
+Sent when an error is detected. This has been observed in response to an invalid command, whether it is also sent on other error conditions is unknown.
+
 |          |                                 |
 |----------|---------------------------------|
 | Opcode   | `0x00`                          |
 | Command  | none                            |
 | Response | `3F 00 00 00 45 72 72 00 00 3F` |
 
-Appears to be sent when an error is detected (invalid command/parameters?)
-
 `45 72 72` is `Err`.
 
 ## Authentication?
+
+This opcode has only been observed with the FM9, not with the 9830. It appears to be a kind of challenge/response authentication for the application to verify that it is talking to an authentic GNS dongle and not a clone or recorded data. This has been corroborated by intercepting communication between an application and the FM9: the application would reject the dongle unless the correct response was provided. Nothing is currently known about the algorithm, or whether it depends solely upon the challenge or possibly upon other parameters. For the purpose of getting data from the dongle, it is not required, as the dongle will talk to any application.
 
 |          |                                 |
 |----------|---------------------------------|
 | Opcode   | `0x41` (FM9 only)               |
 | Command  | `FF 41 aa bb 41`                |
 | Response | `3F 00 00 41 aa bb cc dd 00 3F` |
-
-This opcode has only been observed with the FM9. It appears to be a kind of challenge/response authentication for the application to verify that it is talking to an authentic GNS dongle and not a clone or recorded data. This has been corroborated by intercepting communication between an application and the FM9: the application would reject the dongle unless the correct response was provided. Nothing is currently known about the algorithm, or whether it depends solely upon the challenge or possibly upon other parameters. For the purpose of getting data from the dongle, it is not required, as the dongle will talk to any application.
 
 `aa` and `bb` in the command appear to be the challenge. Permissible value for either byte are `0x00` to `0xFE`. `0xFF` is not allowed for either byte.
 
