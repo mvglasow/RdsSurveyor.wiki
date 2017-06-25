@@ -41,10 +41,9 @@ Parameters for the command always seem to be `78 78`.
 `aa`–`ee` of the response seem to carry device/protocol information.
 
 Responses observed so far:
-
-`3F 00 00 56 06 06 30 09 01 3F` (9830 TMC)
-`3F 00 00 56 05 13 2D 05 05 3F` (FM9)
-`3F 00 00 56 05 2B 2E 0B 05 3F` (FM9, EAN 4037735101845, ca. 2006)
+* `3F 00 00 56 06 06 30 09 01 3F` (9830 TMC)
+* `3F 00 00 56 05 13 2D 05 05 3F` (FM9)
+* `3F 00 00 56 05 2B 2E 0B 05 3F` (FM9, EAN 4037735101845, ca. 2006)
 
 ## Disable
 
@@ -137,10 +136,9 @@ This opcode has only been observed with the FM9. It appears to be a kind of chal
 `aa`–`dd` may be the response bytes; however, sending the same command (with the same challenge) twice will produce different results.
 
 Responses observed so far:
-
-`3F 00 00 41 49 81 FF 4D 00 3F` (FM9, challenge was presumably `FF 41 D7 A3 41`)
-`3F 00 00 41 99 23 6F 34 00 3F` (FM9, same challenge)
-`3F 00 00 41 45 84 2E 07 00 3F` (FM9, same challenge)
+* `3F 00 00 41 49 81 FF 4D 00 3F` (FM9, challenge was presumably `FF 41 D7 A3 41`)
+* `3F 00 00 41 99 23 6F 34 00 3F` (FM9, same challenge)
+* `3F 00 00 41 45 84 2E 07 00 3F` (FM9, same challenge)
 
 # Sources
 
