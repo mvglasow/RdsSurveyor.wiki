@@ -79,7 +79,7 @@ Tunes to a different frequency.
 
 ## Seek
 
-Scans the frequency band, starting at the specified frequency, in the specified direction, until a station is found which emits RDS data. If a boundary of the frequency band is reached, the scan wraps around. There is no limit on how long a scan can run, i.e. the scan can run indefinitely if no suitable station is received.
+Scans the frequency band, starting at the specified frequency, in the specified direction, until a station is found which emits RDS data. If a boundary of the frequency band is reached, the scan wraps around. There is no limit on how long a scan can run, i.e. the scan can run indefinitely if no suitable station is received. A scan can be stopped by sending the device a tune command.
 
 |          |                                 |
 |----------|---------------------------------|
