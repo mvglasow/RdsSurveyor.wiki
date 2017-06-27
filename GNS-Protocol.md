@@ -4,7 +4,7 @@ No public specification of the protocol is known, but some attempts at reverse-e
 
 # Hardware
 
-Although advertised as TMC receivers, these devices are actually full RDS receivers, which can be used to pick up anything that is transmitted as part of the RDS data stream. This goes for TMC but also other data—some stations broadcast things such as pager data or GPS correction (RASANT), all of which could in theory picked up with these dongles and the appropriate decoder software.
+Although advertised as TMC receivers, these devices are actually full RDS receivers and can be used to pick up the entire RDS data stream. Apart from TMC, these devices could in theory be used to receive radio text, clock time, pager data or GPS correction (RASANT), provided a station within range airs that kind of information—it is just a matter of writing the appropriate decoder software.
 
 Most devices communicate over a serial connection. Parameters mostly seem to be: 38400 bps, 8 data bits, no parity, 1 stop bit, no flow control/handshake (the latter is important if the device is accessed via a UART connection, which does not support hardware flow control).
 
