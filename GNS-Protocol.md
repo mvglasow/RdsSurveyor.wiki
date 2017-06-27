@@ -75,7 +75,7 @@ Tunes to a different frequency.
 
 `bb` in the request does not seem to carry any important information. `0x05` and  `0x78` have been observed with commercial software, but the FM9 seems to accept other values as well.
 
-`bb cc` in the response indicates whether RDS was received—`01 55` indicates RDS, `00 00` indicates no RDS reception.
+`bb cc` in the response indicates whether RDS was received—`01 55` indicates RDS, `00 00` indicates no RDS reception. `01 00` has also been observed (no RDS was received in this case, albeit on a frequency that normally transmits it, possibly due to a faulty antenna).
 
 ## Seek
 
