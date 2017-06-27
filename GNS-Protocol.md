@@ -71,9 +71,9 @@ Tunes to a different frequency.
 | Command  | `FF .. aa bb ..`                |
 | Response | `3F 00 00 .. aa bb cc 00 00 3F` |
 
-`aa` in both the request and response is the channel number. Channels are 100 MHz wide and start at 87.5 MHz (note that this is the same scheme used in RDS). `0xCD` (108.0 MHz) seems to be the upper boundary. `0x00` in theory means 87.5 MHz but is also used for “OFF” (note that in RDS, `0x00` is not a valid channel number).
+`aa` in both the request and response is the channel number. Channels are 100 MHz wide and start at 87.5 MHz (note that this is the same scheme used in RDS). `0xCD` (108.0 MHz) seems to be the upper boundary (passing a higher channel number will tune to 108.0 MHz, as evident in the response). `0x00` in theory means 87.5 MHz (and the response implies that the tuner actually tunes to that frequency), but is also reported to be used for “OFF” (note that in RDS, `0x00` is not a valid channel number).
 
-`bb` in the request does not seem to carry any important information, `0x05` and  `0x78` have been observed.
+`bb` in the request does not seem to carry any important information. `0x05` and  `0x78` have been observed with commercial software, but the FM9 seems to accept other values as well.
 
 `bb cc` in the response indicates whether RDS was received—`01 55` indicates RDS, `00 00` indicates no RDS reception.
 
