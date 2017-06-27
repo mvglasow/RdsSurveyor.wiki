@@ -27,8 +27,8 @@ However, the FM9 reports an error when passed 9830 opcodes (tested with Tune and
 Commands have a fixed length of 5 bytes and begin with 0xFF, followed by the opcode, two bytes of parameters and a repetition of the opcode. Opcodes appear to differ between device generations and/or protocol versions. In the following descriptions, `..` is used as a placeholder for the opcode if it differs between devices.
 
 Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two kinds of responses are possible:
-* RDS groups: The 8-byte payload contains one RDS group (8 bytes). No information on block errors seems to be transmitted. These are sent unsolicited when a station is received which transmits RDS data.
-* Status responses: These *mostly* begin with two null bytes after the initial 0x3F, followed by the command code. Since the first two bytes correspond to the PI code in a RDS group (for which 0000 is illegal, although occasionally seen on some cable networks), this can be used to distinguish status responses from RDS groups. The only known exception to this rule is the response to the manufacturer identification command.
+* RDS groups: The 8-byte payload contains one RDS group (8 bytes). These are sent unsolicited when RDS data is received from the tuned station. These responses contain no information on block errors.
+* Status responses: These *mostly* begin with two null bytes after the initial 0x3F. Since the first two bytes correspond to the PI code in a RDS group (for which 0000 is illegal, although occasionally seen on some cable networks), this can be used to distinguish status responses from RDS groups. The next byte is the opcode: for an immediate response to a command, this is the opcode to the command that produced this response; for unsolicited status responses (scan status being the only one currently known) or the error response, a different opcode is used. The only known exception to this rule is the response to the manufacturer identification command, which does not start with `00 00` and does not repeat the opcode.
 
 ## Enable
 
