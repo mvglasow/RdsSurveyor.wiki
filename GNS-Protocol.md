@@ -51,15 +51,15 @@ Responses observed so far:
 
 ## Disable
 
-Disables the device.
+Disables the device. This will, among others, stop delivery of RDS data.
 
 |          |                                 |
 |----------|---------------------------------|
 | Opcode   | `0x53`                          |
 | Command  | `FF 53 78 78 53`                |
-| Response | none                            |
+| Response | `3F 00 00 53 00 00 00 00 00 00` or none |
 
-Parameters for the command always seem to be `78 78`.
+Parameters for the command always seem to be `78 78`. Some sources report there is no response, but a regular response has also been observed.
 
 ## Tune to frequency
 
