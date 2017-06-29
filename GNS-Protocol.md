@@ -27,7 +27,7 @@ However, the FM9 reports an error when passed 9830 opcodes (tested with Tune and
 Commands have a fixed length of 5 bytes and begin with 0xFF, followed by the opcode, two bytes of parameters and a repetition of the opcode. Opcodes appear to differ between device generations and/or protocol versions. In the following descriptions, `..` is used as a placeholder for the opcode if it differs between devices.
 
 Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two kinds of responses are possible:
-* RDS groups: The 8-byte payload contains one RDS group (8 bytes). These are sent unsolicited when RDS data is received from the tuned station. These responses contain no information on block errors.
+* RDS groups: The 8-byte payload contains one RDS group (8 bytes). These are sent unsolicited when RDS data is received from the tuned station (however, in tests some stations were reported as RDS stations but no data was received from them). These responses contain no information on block errors.
 * Status responses: These *mostly* begin with two null bytes after the initial 0x3F. Since the first two bytes correspond to the PI code in a RDS group (for which 0000 is illegal, although occasionally seen on some cable networks), this can be used to distinguish status responses from RDS groups. The next byte is the opcode: for an immediate response to a command, this is the opcode to the command that produced this response; for unsolicited status responses (scan status being the only one currently known) or the error response, a different opcode is used. The only known exception to this rule is the response to the manufacturer identification command, which does not start with `00 00` and does not repeat the opcode.
 
 ## Enable
@@ -75,7 +75,7 @@ Tunes to a different frequency.
 
 `bb` in the request does not seem to carry any important information. `0x05` and  `0x78` have been observed with commercial software, but the FM9 seems to accept other values as well.
 
-`bb cc` in the response indicates whether RDS was received—`01 55` indicates RDS, `00 00` indicates no RDS reception. `01 00` has also been observed (no RDS was received in this case, albeit on a frequency that normally transmits it, possibly due to a faulty antenna).
+`bb cc` in the response indicates whether RDS was received—`01 55` indicates RDS, `00 00` indicates no RDS reception. `01 00` has also been observed (no RDS was received in this case, albeit on a frequency that normally transmits it, possibly due to a faulty antenna). Whether the channel transmits stereo audio or not does not seem to make a difference.
 
 ## Seek
 
@@ -89,7 +89,7 @@ Scans the frequency band, starting at the specified frequency, in the specified 
 
 `aa` is the start frequency (same as for tuning).
 
-`bb`: `0x01` to scan upwards, `0x00` to scan downwards
+`bb`: `0x01` to scan upwards, `0x00` to scan downwards (reportedly—in tests, scan is always upwards, regardless of the value for `bb`. `0xFF` seems to be an illegal value, no confirmation or error is reported and no scan appears to start).
 
 `6F 6B` is `ok`.
 
