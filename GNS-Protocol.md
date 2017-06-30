@@ -73,18 +73,20 @@ Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two
 
 ## Command Overview
 
-These are all the known commands for the 9830 and the FM9.
+These are all the known commands for the 9830 and the FM9. Opcodes marked (!!!) are codes to which the device responds with something other than an error but it is not known what the opcode does.
 
 | Opcode | 9830                              | FM9                               |
 |--------|-----------------------------------|-----------------------------------|
 | 0x41   | Invalid                           | Authentication(?)                 |
 | 0x43   | Manufacturer information          | Manufacturer information          |
 | 0x46   | Tune                              | Invalid                           |
+| 0x46   | ?                                 | !!!                               |
 | 0x53   | Disable                           | Disable                           |
 | 0x56   | Enable                            | Enable                            |
 | 0x58   | ?                                 | Seek down                         |
 | 0x59   | ?                                 | Seek up                           |
 | 0x66   | Scanned frequency (response only) | Scanned frequency (response only) |
+| 0x6C   | ?                                 | !!!                               |
 | 0x73   | ?                                 | Tune                              |
 | 0x78   | Seek down                         | ?                                 |
 | 0x79   | Seek up                           | Invalid                           |
