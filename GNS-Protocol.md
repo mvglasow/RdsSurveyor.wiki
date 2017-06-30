@@ -18,6 +18,43 @@ Devices tested so far include:
 * FM4
 * FM9
 
+## Identification
+
+The dongle has two ways in which it identifies itself:
+
+When powering up, the device will send an identification string like this:
+```
+GNS V46 - 43/05 - K5
+G0
+```
+This is preceded and followed by CRLF (another CRLF separates the lines).
+
+Also, the response to the Enable command (see below) seems to transmit largely the same information in binary form.
+
+Responses observed so far:
+
+| Enable response                 | Power-up ID string           | GNS  | Device type                          |
+|---------------------------------|------------------------------|------|--------------------------------------|
+| `3F 00 00 56 06 06 30 09 01 3F` |                              | 2.0  | 9830 TMC                             |
+| `3F 00 00 56 06 07 30 08 03 3F` |                              | 2.0  | GNS 5843 (Bluetooth), ca. 2007       |
+| `3F 00 00 56 05 11 2D 07 03 3F` |                              | 2.0? | unknown (pre-2009, probably GNS 2.0) |
+| `3F 00 00 56 05 1D 2E 06 05 3F` |                              | 3.0  | FM4, pre-2009                        |
+| `3F 00 00 56 05 13 2D 05 05 3F` |                              | 3.0  | FM9                                  |
+| `3F 00 00 56 05 2B 2E 0B 05 3F` | `GNS V46 - 43/05 - K5` `G0`  | 3.0  | FM9, EAN 4037735101845, ca. 2006     |
+|                                 | `GNS V52 - 08/07 - OBD` `G0` | 3.0  | FM9, pre-2009
+
+Some values in the power-up ID string seem to correspond to bytes in the enable response:
+
+`3F 00 00 56 aa bb cc dd ee 3F` – `GNS Vcc - bb/ae - ddae`
+
+`dd` appears to correspond to the last letter (K is the 11th letter of the alphabet, 0x0B = 11).
+
+Since 5 appears in two places of the one sample we have, either position could be either `aa` or `ee`.
+
+The second line (`G0`) seems to have no counterpart in the enable string.
+
+All this is just a suspicion based on observations from a single device. More data is needed to confirm this.
+
 # Protocol
 
 The GNS protocol is a binary protocol. Several versions appear to exist, of which 2.0 and 3.0 are known.
@@ -34,13 +71,6 @@ Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two
 * RDS groups: The 8-byte payload contains one RDS group (8 bytes). These are sent unsolicited when RDS data is received from the tuned station (however, in tests some stations were reported as RDS stations but no data was received from them). These responses contain no information on block errors.
 * Status responses: These *mostly* begin with two null bytes after the initial 0x3F. Since the first two bytes correspond to the PI code in a RDS group (for which 0000 is illegal, although occasionally seen on some cable networks), this can be used to distinguish status responses from RDS groups. The next byte is the opcode: for an immediate response to a command, this is the opcode to the command that produced this response; for unsolicited status responses (scan status being the only one currently known) or the error response, a different opcode is used. The only known exception to this rule is the response to the manufacturer identification command, which does not start with `00 00` and does not repeat the opcode.
 
-When powering up, the device will send an identification string like this:
-```
-GNS V46 - 43/05 - K5
-G0
-```
-This is preceded and followed by CRLF (another CRLF separates the lines).
-
 ## Enable
 
 Enables the device. Some sources report that this command needs to be sent periodically in order for the device to keep delivering messages.
@@ -54,29 +84,6 @@ Enables the device. Some sources report that this command needs to be sent perio
 Parameters for the command always seem to be `78 78`.
 
 `aa`–`ee` of the response seem to carry device/protocol information.
-
-Responses observed so far:
-
-| Enable response                 | Power-up ID string          | GNS  | Device type                          |
-|---------------------------------|-----------------------------|------|--------------------------------------|
-| `3F 00 00 56 06 06 30 09 01 3F` |                             | 2.0  | 9830 TMC                             |
-| `3F 00 00 56 06 07 30 08 03 3F` |                             | 2.0  | GNS 5843 (Bluetooth), ca. 2007       |
-| `3F 00 00 56 05 11 2D 07 03 3F` |                             | 2.0? | unknown (pre-2009, probably GNS 2.0) |
-| `3F 00 00 56 05 1D 2E 06 05 3F` |                             | 3.0  | FM4, pre-2009                        |
-| `3F 00 00 56 05 13 2D 05 05 3F` |                             | 3.0  | FM9                                  |
-| `3F 00 00 56 05 2B 2E 0B 05 3F` | `GNS V46 - 43/05 - K5` `G0` | 3.0  | FM9, EAN 4037735101845, ca. 2006     |
-
-Some values in the power-up ID string seem to correspond to bytes in the enable response:
-
-`GNS Vcc - bb/ae - ddae`
-
-`dd` appears to correspond to the last letter (K is the 11th letter of the alphabet, 0x0B = 11).
-
-Since 5 appears in two places of the one sample we have, either position could be either `aa` or `ee`.
-
-The second line (`G0`) seems to have no counterpart in the enable string.
-
-All this is just a suspicion based on observations from a single device. More data is needed to confirm this.
 
 ## Disable
 
