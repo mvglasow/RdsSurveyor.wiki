@@ -86,7 +86,7 @@ These are all the known commands for the 9830 and the FM9. Opcodes marked (!!!) 
 | 0x58   | ?                                 | Seek down                         |
 | 0x59   | ?                                 | Seek up                           |
 | 0x66   | Scanned frequency (response only) | Scanned frequency (response only) |
-| 0x6C   | ?                                 | Tuning status, signal strength(?) |
+| 0x6C   | ?                                 | Tuned channel, signal strength(?) |
 | 0x73   | ?                                 | Tune                              |
 | 0x78   | Seek down                         | ?                                 |
 | 0x79   | Seek up                           | Invalid                           |
@@ -236,7 +236,7 @@ In the fuzz tests, any pairings of `0x00`, `0x01`, `0x05` and `0x78` were accept
 
 Response parameters were always `00 00 00 00 00`.
 
-## Tuning status?
+## Tuned channel and signal strength?
 
 Found by fuzzing the FM9.
 
@@ -246,9 +246,9 @@ Found by fuzzing the FM9.
 | Command  | `FF .. aa bb ..`                |
 | Response | `3F 00 00 .. 00 00 aa bb 00 3F` |
 
-Tested with command parameters `00 00`.
+Command parameters seem to be ignored.
 
-`aa` in the response could be signal strength.
+`aa` in the response could be signal strength, values up to `0x0F` have been observed so far.
 
 `bb` seems to be the tuned channel.
 
