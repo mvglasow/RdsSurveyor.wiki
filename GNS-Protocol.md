@@ -11,8 +11,10 @@ Most devices communicate over a serial connection. Parameters mostly seem to be:
 ## Devices
 
 Devices tested so far include:
+* 5843
 * 9830 TMC
-* TrafficBox FM9
+* FM4
+* FM9
 
 # Protocol
 
