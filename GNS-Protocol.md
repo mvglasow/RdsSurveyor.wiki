@@ -86,7 +86,7 @@ These are all the known commands for the 9830 and the FM9. Opcodes marked (!!!) 
 | 0x58   | ?                                 | Seek down                         |
 | 0x59   | ?                                 | Seek up                           |
 | 0x66   | Scanned frequency (response only) | Scanned frequency (response only) |
-| 0x6C   | ?                                 | !!!                               |
+| 0x6C   | ?                                 | Tuning status, signal strength(?) |
 | 0x73   | ?                                 | Tune                              |
 | 0x78   | Seek down                         | ?                                 |
 | 0x79   | Seek up                           | Invalid                           |
@@ -221,6 +221,36 @@ Responses observed so far:
 * `3F 00 00 41 49 81 FF 4D 00 3F` (FM9, challenge was presumably `FF 41 D7 A3 41`)
 * `3F 00 00 41 99 23 6F 34 00 3F` (FM9, same challenge)
 * `3F 00 00 41 45 84 2E 07 00 3F` (FM9, same challenge)
+
+## Unknown (0x4E)
+
+Found by fuzzing the FM9, purpose unknown.
+
+|          |                                 |
+|----------|---------------------------------|
+| Opcode   | `0x4E` (FM9), unknown for 9830  |
+| Command  | `FF .. aa bb ..`                |
+| Response | `3F 00 00 .. aa bb cc dd ee 3F` |
+
+In the fuzz tests, any pairings of `0x00`, `0x01`, `0x05` and `0x78` were accepted as command parameters.
+
+Response parameters were always `00 00 00 00 00`.
+
+## Tuning status?
+
+Found by fuzzing the FM9.
+
+|          |                                 |
+|----------|---------------------------------|
+| Opcode   | `0x6C` (FM9), unknown for 9830  |
+| Command  | `FF .. aa bb ..`                |
+| Response | `3F 00 00 .. 00 00 aa bb 00 3F` |
+
+Tested with command parameters `00 00`.
+
+`aa` in the response could be signal strength.
+
+`bb` seems to be the tuned channel.
 
 # Sources
 
