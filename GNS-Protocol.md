@@ -52,6 +52,7 @@ Parameters for the command always seem to be `78 78`.
 `aa`–`ee` of the response seem to carry device/protocol information.
 
 Responses observed so far:
+
 | Enable response                 | Power-up string             | Device type                          |
 |---------------------------------|-----------------------------|--------------------------------------|
 | `3F 00 00 56 06 06 30 09 01 3F` |                             | 9830 TMC                             |
