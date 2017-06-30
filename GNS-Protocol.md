@@ -39,7 +39,7 @@ This is preceded and followed by CRLF (another CRLF separates the lines).
 
 ## Enable
 
-Enables the device.
+Enables the device. Some sources report that this command needs to be sent periodically in order for the device to keep delivering messages.
 
 |          |                                 |
 |----------|---------------------------------|
