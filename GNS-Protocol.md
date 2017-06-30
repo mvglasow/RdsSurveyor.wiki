@@ -193,7 +193,7 @@ Requests a manufacturer identification string from the device.
 
 ## Error
 
-Sent when an error is detected. This has been observed in response to an invalid command, whether it is also sent on other error conditions is unknown.
+Sent when an error is detected. This has been observed in response to invalid opcodes, as well in one instance which may have been an illegal state (querying RSSI during a seek operation).
 
 |          |                                 |
 |----------|---------------------------------|
