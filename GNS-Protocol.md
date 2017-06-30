@@ -43,13 +43,16 @@ Responses observed so far:
 | `3F 00 00 56 05 1D 2E 06 05 3F` |                              | 3.0  | FM4, pre-2009                        |
 | `3F 00 00 56 05 13 2D 05 05 3F` |                              | 3.0  | FM9                                  |
 | `3F 00 00 56 05 2B 2E 0B 05 3F` | `GNS V46 - 43/05 - K5` `G0`  | 3.0  | FM9, EAN 4037735101845, ca. 2006     |
-|                                 | `GNS V52 - 08/07 - OBD` `G0` | 3.0  | FM9, pre-2009
+| `3F 00 00 56 06 1F 30 0B 05 3F` | `GNS V48 – 31/06 – 0B5` `GO` | 3.0  | FM9, pre-2011                        |
+|                                 | `GNS V52 - 08/07 - OBD` `G0` | 3.0  | FM9, pre-2009                        |
+
+Since these ID strings were gathered from various places all over the net, there may be some inaccuracy, notably confusion over the letter O and digit 0.
 
 Some values in the power-up ID string seem to correspond to bytes in the enable response:
 
-`3F 00 00 56 aa bb cc dd ee 3F` – `GNS Vcc - bb/ae - ddae`
+`3F 00 00 56 aa bb cc dd ee 3F` – `GNS Vcc - bb/aa - ddee`
 
-`dd` appears to correspond to the last letter (K is the 11th letter of the alphabet, 0x0B = 11).
+For the V46 firmware, `dd` appears to correspond to the last letter (K is the 11th letter of the alphabet, 0x0B = 11). In V48, this part seems to be displayed in hexadecimal.
 
 Since 5 appears in two places of the one sample we have, either position could be either `aa` or `ee`.
 
