@@ -30,6 +30,13 @@ Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two
 * RDS groups: The 8-byte payload contains one RDS group (8 bytes). These are sent unsolicited when RDS data is received from the tuned station (however, in tests some stations were reported as RDS stations but no data was received from them). These responses contain no information on block errors.
 * Status responses: These *mostly* begin with two null bytes after the initial 0x3F. Since the first two bytes correspond to the PI code in a RDS group (for which 0000 is illegal, although occasionally seen on some cable networks), this can be used to distinguish status responses from RDS groups. The next byte is the opcode: for an immediate response to a command, this is the opcode to the command that produced this response; for unsolicited status responses (scan status being the only one currently known) or the error response, a different opcode is used. The only known exception to this rule is the response to the manufacturer identification command, which does not start with `00 00` and does not repeat the opcode.
 
+When powering up, the device will send an identification string like this:
+```
+GNS V46 - 43/05 - K5
+G0
+```
+This is preceded and followed by CRLF (another CRLF separates the lines).
+
 ## Enable
 
 Enables the device.
@@ -45,10 +52,12 @@ Parameters for the command always seem to be `78 78`.
 `aa`–`ee` of the response seem to carry device/protocol information.
 
 Responses observed so far:
-* `3F 00 00 56 06 06 30 09 01 3F` (9830 TMC)
-* `3F 00 00 56 06 07 30 08 03 3F` (unknown, probably 9830 or compatible)
-* `3F 00 00 56 05 13 2D 05 05 3F` (FM9)
-* `3F 00 00 56 05 2B 2E 0B 05 3F` (FM9, EAN 4037735101845, ca. 2006)
+| Enable response                 | Power-up string             | Device type                          |
+|---------------------------------|-----------------------------|--------------------------------------|
+| `3F 00 00 56 06 06 30 09 01 3F` |                             | 9830 TMC                             |
+| `3F 00 00 56 06 07 30 08 03 3F` |                             | unknown, probably 9830 or compatible |
+| `3F 00 00 56 05 13 2D 05 05 3F` |                             | FM9                                  |
+| `3F 00 00 56 05 2B 2E 0B 05 3F` | `GNS V46 - 43/05 - K5` `G0` | FM9, EAN 4037735101845, ca. 2006     |
 
 ## Disable
 
