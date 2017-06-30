@@ -18,7 +18,7 @@ Devices tested so far include:
 
 The GNS protocol is a binary protocol. Several versions appear to exist, of which 2.0 and 3.0 are known.
 
-The 9830 TMC appears to implement version 2.0, while the TrafficBox FM9 appears to implement version 3.0.
+The 9830 TMC and 5843 appear to implement version 2.0, while the TrafficBox FM9 appears to implement version 3.0.
 
 Newer devices appear to be backward compatible with older protocol versions, allowing them to work with older software. The opposite may not be true and depends primarily on the software, not on the device.
 
@@ -53,12 +53,19 @@ Parameters for the command always seem to be `78 78`.
 
 Responses observed so far:
 
-| Enable response                 | Power-up string             | Device type                          |
+| Enable response                 | Power-up ID string          | Device type                          |
 |---------------------------------|-----------------------------|--------------------------------------|
 | `3F 00 00 56 06 06 30 09 01 3F` |                             | 9830 TMC                             |
-| `3F 00 00 56 06 07 30 08 03 3F` |                             | unknown, probably 9830 or compatible |
+| `3F 00 00 56 06 07 30 08 03 3F` |                             | GNS 5843 (Bluetooth), ca. 2007       |
 | `3F 00 00 56 05 13 2D 05 05 3F` |                             | FM9                                  |
 | `3F 00 00 56 05 2B 2E 0B 05 3F` | `GNS V46 - 43/05 - K5` `G0` | FM9, EAN 4037735101845, ca. 2006     |
+
+Some values in the power-up ID string seem to correspond to bytes in the enable response:
+`GNS Vcc - bb/ae - Kae`
+
+Since value 5 appears twice in the one sample we have, either position could be either `aa` or `ee`. More data is needed to confirm this.
+
+The meaning of `dd` and the mapping of the second line of the ID string are not clear—if these two are related, then the mapping between the values is not obvious. More data is needed for comparison.
 
 ## Disable
 
