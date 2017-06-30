@@ -29,6 +29,8 @@ G0
 ```
 This is preceded and followed by CRLF (another CRLF separates the lines).
 
+The first two parts of the first line (`GNS V46 - 43/05`) seem to be the firmware version.
+
 Also, the response to the Enable command (see below) seems to transmit largely the same information in binary form.
 
 Responses observed so far:
