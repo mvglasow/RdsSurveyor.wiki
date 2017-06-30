@@ -213,7 +213,7 @@ This opcode has only been observed with the FM9, not with the 9830. It appears t
 | Command  | `FF 41 aa bb 41`                |
 | Response | `3F 00 00 41 aa bb cc dd 00 3F` |
 
-`aa` and `bb` in the command appear to be the challenge. Permissible value for either byte are `0x00` to `0xFE`. `0xFF` is not allowed for either byte.
+`aa` and `bb` in the command appear to be the challenge. Permissible value for either byte are `0x00` to `0xFE`. `0xFF` is not allowed for either byte. Certain combinations are also rejected; trying all possible pairings of `0x00`, `0x01`, `0x05` and `0x78` accepted only the following: `00 01`, `00 78`, `01 01`, `01 78`, `05 01`, `05 78`, `78 01`, `78 78`.
 
 `aa`–`dd` may be the response bytes; however, sending the same command (with the same challenge) twice will produce different results.
 
