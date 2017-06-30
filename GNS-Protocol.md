@@ -71,6 +71,24 @@ Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two
 * RDS groups: The 8-byte payload contains one RDS group (8 bytes). These are sent unsolicited when RDS data is received from the tuned station (however, in tests some stations were reported as RDS stations but no data was received from them). These responses contain no information on block errors.
 * Status responses: These *mostly* begin with two null bytes after the initial 0x3F. Since the first two bytes correspond to the PI code in a RDS group (for which 0000 is illegal, although occasionally seen on some cable networks), this can be used to distinguish status responses from RDS groups. The next byte is the opcode: for an immediate response to a command, this is the opcode to the command that produced this response; for unsolicited status responses (scan status being the only one currently known) or the error response, a different opcode is used. The only known exception to this rule is the response to the manufacturer identification command, which does not start with `00 00` and does not repeat the opcode.
 
+## Command Overview
+
+These are all the known commands for the 9830 and the FM9.
+
+| Opcode | 9830                              | FM9                               |
+|--------|-----------------------------------|-----------------------------------|
+| 0x41   | Invalid                           | Authentication(?)                 |
+| 0x43   | Manufacturer information          | Manufacturer information          |
+| 0x46   | Tune                              | Invalid                           |
+| 0x53   | Disable                           | Disable                           |
+| 0x56   | Enable                            | Enable                            |
+| 0x58   | ?                                 | Seek down                         |
+| 0x59   | ?                                 | Seek up                           |
+| 0x66   | Scanned frequency (response only) | Scanned frequency (response only) |
+| 0x73   | ?                                 | Tune                              |
+| 0x78   | Seek down                         | ?                                 |
+| 0x79   | Seek up                           | Invalid                           |
+
 ## Enable
 
 Enables the device. Some sources report that this command needs to be sent periodically in order for the device to keep delivering messages.
