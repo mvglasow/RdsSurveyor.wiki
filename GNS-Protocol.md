@@ -80,7 +80,7 @@ These are all the known commands for the 9830 and the FM9. Opcodes marked (!!!) 
 | 0x41   | Invalid                           | Authentication(?)                 |
 | 0x43   | Manufacturer information          | Manufacturer information          |
 | 0x46   | Tune                              | Invalid                           |
-| 0x46   | ?                                 | !!!                               |
+| 0x4E   | ?                                 | !!!                               |
 | 0x53   | Disable                           | Disable                           |
 | 0x56   | Enable                            | Enable                            |
 | 0x58   | ?                                 | Seek down                         |
