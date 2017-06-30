@@ -61,11 +61,16 @@ Responses observed so far:
 | `3F 00 00 56 05 2B 2E 0B 05 3F` | `GNS V46 - 43/05 - K5` `G0` | FM9, EAN 4037735101845, ca. 2006     |
 
 Some values in the power-up ID string seem to correspond to bytes in the enable response:
-`GNS Vcc - bb/ae - Kae`
 
-Since value 5 appears twice in the one sample we have, either position could be either `aa` or `ee`. More data is needed to confirm this.
+`GNS Vcc - bb/ae - ddae`
 
-The meaning of `dd` and the mapping of the second line of the ID string are not clear—if these two are related, then the mapping between the values is not obvious. More data is needed for comparison.
+`dd` appears to correspond to the last letter (K is the 11th letter of the alphabet, 0x0B = 11).
+
+Since 5 appears in two places of the one sample we have, either position could be either `aa` or `ee`.
+
+The second line (`G0`) seems to have no counterpart in the enable string.
+
+All this is just a suspicion based on observations from a single device. More data is needed to confirm this.
 
 ## Disable
 
