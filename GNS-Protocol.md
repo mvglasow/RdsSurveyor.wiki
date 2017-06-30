@@ -46,6 +46,7 @@ Parameters for the command always seem to be `78 78`.
 
 Responses observed so far:
 * `3F 00 00 56 06 06 30 09 01 3F` (9830 TMC)
+* `3F 00 00 56 06 07 30 08 03 3F` (unknown, probably 9830 or compatible)
 * `3F 00 00 56 05 13 2D 05 05 3F` (FM9)
 * `3F 00 00 56 05 2B 2E 0B 05 3F` (FM9, EAN 4037735101845, ca. 2006)
 
