@@ -4,6 +4,8 @@ No public specification of the protocol is known, but some attempts at reverse-e
 
 # Hardware
 
+The FM9 has been reported to use the Philips/NXP TEA5764HN tuner chip and a LPC921F microcontroller. Presumably, other GNS devices use similar/compatible chips.
+
 Although advertised as TMC receivers, these devices are actually full RDS receivers and can be used to pick up the entire RDS data stream. Apart from TMC, these devices could in theory be used to receive radio text, clock time, pager data or GPS correction (RASANT), provided a station within range airs that kind of information—it is just a matter of writing the appropriate decoder software.
 
 Most devices communicate over a serial connection. Parameters mostly seem to be: 38400 bps, 8 data bits, no parity, 1 stop bit, no flow control/handshake (the latter is important if the device is accessed via a UART connection, which does not support hardware flow control).
