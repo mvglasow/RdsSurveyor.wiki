@@ -54,11 +54,9 @@ Some values in the power-up ID string seem to correspond to bytes in the enable 
 
 For the V46 firmware, `dd` appears to correspond to the last letter (K is the 11th letter of the alphabet, 0x0B = 11). In V48, this part seems to be displayed in hexadecimal.
 
-Since 5 appears in two places of the one sample we have, either position could be either `aa` or `ee`.
-
 The second line (`G0`) seems to have no counterpart in the enable string.
 
-All this is just a suspicion based on observations from a single device. More data is needed to confirm this.
+It is currently unknown how to identify the protocol version (or command set) supported by the device from this data.
 
 # Protocol
 
