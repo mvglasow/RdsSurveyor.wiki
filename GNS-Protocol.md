@@ -43,10 +43,10 @@ Responses observed so far:
 | `3F 00 00 56 05 1D 2E 06 05 3F` |                              | 3.0  | FM4, pre-2009                        |
 | `3F 00 00 56 05 13 2D 05 05 3F` |                              | 3.0  | FM9                                  |
 | `3F 00 00 56 05 2B 2E 0B 05 3F` | `GNS V46 - 43/05 - K5` `G0`  | 3.0  | FM9, EAN 4037735101845, ca. 2006     |
-| `3F 00 00 56 06 1F 30 0B 05 3F` | `GNS V48 – 31/06 – 0B5` `GO` | 3.0  | FM9, pre-2011                        |
-|                                 | `GNS V52 - 08/07 - OBD` `G0` | 3.0  | FM9, pre-2009                        |
+| `3F 00 00 56 06 1F 30 0B 05 3F` | `GNS V48 - 31/06 - 0B5` `G0` | 3.0  | FM9, pre-2011                        |
+|                                 | `GNS V52 - 08/07 - OBD` `G0` | 3.0  | FM9, pre-2009*                       |
 
-Since these ID strings were gathered from various places all over the net, there may be some inaccuracy, notably confusion over the letter O and digit 0.
+*Inaccuracy, notably confusion over the letter O and digit 0, is suspected for this particular sample.
 
 Some values in the power-up ID string seem to correspond to bytes in the enable response:
 
