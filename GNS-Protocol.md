@@ -24,7 +24,7 @@ Newer devices appear to be backward compatible with older protocol versions, all
 
 However, the FM9 reports an error when passed 9830 opcodes (tested with Tune and Scan).
 
-Commands have a fixed length of 5 bytes and begin with 0xFF, followed by the opcode, two bytes of parameters and a repetition of the opcode. Opcodes appear to differ between device generations and/or protocol versions. In the following descriptions, `..` is used as a placeholder for the opcode if it differs between devices.
+Commands have a fixed length of 5 bytes and begin with 0xFF (some report that starting a command with 0x3F has worked for them as well, though the FM9 will only accept 0xFF), followed by the opcode, two bytes of parameters and a repetition of the opcode. Opcodes appear to differ between device generations and/or protocol versions. In the following descriptions, `..` is used as a placeholder for the opcode if it differs between devices.
 
 Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two kinds of responses are possible:
 * RDS groups: The 8-byte payload contains one RDS group (8 bytes). These are sent unsolicited when RDS data is received from the tuned station (however, in tests some stations were reported as RDS stations but no data was received from them). These responses contain no information on block errors.
