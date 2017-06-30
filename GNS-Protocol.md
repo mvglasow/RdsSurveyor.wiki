@@ -101,9 +101,9 @@ Tunes to a different frequency.
 
 `bb cc` in the response indicates whether RDS was received—`01 55` indicates RDS, `00 00` indicates no RDS reception. `01 00` has also been observed (no RDS was received in this case, albeit on a frequency that normally transmits it, possibly due to a faulty antenna). Whether the channel transmits stereo audio or not does not seem to make a difference.
 
-## Seek
+## Seek up
 
-Scans the frequency band, starting at the specified frequency, in the specified direction, until a station is found which emits RDS data. If a boundary of the frequency band is reached, the scan wraps around. There is no limit on how long a scan can run, i.e. the scan can run indefinitely if no suitable station is received. A scan can be stopped by sending the device a tune command.
+Scans the frequency band, starting at the specified frequency and moving on to the next higher frequency, until a station is found which emits RDS data. If a boundary of the frequency band is reached, the scan wraps around. There is no limit on how long a scan can run, i.e. the scan can run indefinitely if no suitable station is received. A scan can be stopped by sending the device a tune command.
 
 |          |                                 |
 |----------|---------------------------------|
@@ -113,11 +113,23 @@ Scans the frequency band, starting at the specified frequency, in the specified 
 
 `aa` is the start frequency (same as for tuning).
 
-`bb`: `0x01` to scan upwards, `0x00` to scan downwards (reportedly—in tests, scan is always upwards, regardless of the value for `bb`. `0xFF` seems to be an illegal value, no confirmation or error is reported and no scan appears to start).
+`bb`: Appears to be unused (some sources claim it indicates the seek direction, but this has not been confirmed in tests). `0xFF` seems to be an illegal value, no confirmation or error is reported and no scan appears to start).
 
 `6F 6B` is `ok`.
 
 After the immediate response to this command, the device will return scanned frequency responses until it finds a frequency.
+
+## Seek down
+
+Scans the frequency band backwards, behaves like Seek up (see above) otherwise.
+
+|          |                                 |
+|----------|---------------------------------|
+| Opcode   | `0x58` (FM9), `0x78` (9830)     |
+| Command  | `FF .. aa bb ..`                |
+| Response | `3F 00 00 .. 00 6F 6B 00 00 3F` |
+
+Request and response parameters are the same as for Seek up.
 
 ## Scanned frequency
 
