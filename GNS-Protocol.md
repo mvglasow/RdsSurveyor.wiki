@@ -68,7 +68,7 @@ Newer devices appear to be backward compatible with older protocol versions, all
 
 However, the FM9 reports an error when passed 9830 opcodes (tested with Tune and Scan).
 
-Commands have a fixed length of 5 bytes and begin with 0xFF (some report that starting a command with 0x3F has worked for them as well, though the FM9 will only accept 0xFF), followed by the opcode, two bytes of parameters and a repetition of the opcode. Opcodes appear to differ between device generations and/or protocol versions. In the following descriptions, `..` is used as a placeholder for the opcode if it differs between devices.
+Commands have a fixed length of 5 bytes and begin with 0xFF. Some report that starting a command with 0x3F has worked for them as well, though the FM9 will not accept this. On the other hand, omitting the delimiter altogether has worked on the FM9. The delimiter is followed by the opcode, two bytes of parameters and a repetition of the opcode. Opcodes appear to differ between device generations and/or protocol versions. In the following descriptions, `..` is used as a placeholder for the opcode if it differs between devices.
 
 Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two kinds of responses are possible:
 * RDS groups: The 8-byte payload contains one RDS group (8 bytes). These are sent unsolicited when RDS data is received from the tuned station (however, in tests some stations were reported as RDS stations but no data was received from them). These responses contain no information on block errors.
@@ -96,7 +96,7 @@ These are all the known commands for the 9830 and the FM9. Opcodes marked (!!!) 
 
 ## Enable
 
-Enables the device. Some sources report that this command needs to be sent periodically in order for the device to keep delivering messages.
+Enables the device. Some sources report that this command needs to be sent periodically (every 3 seconds) in order for the device to keep delivering messages, but this may be limited to devices which insert TMC information into NMEA messages.
 
 |          |                                 |
 |----------|---------------------------------|
@@ -106,7 +106,7 @@ Enables the device. Some sources report that this command needs to be sent perio
 
 Parameters for the command always seem to be `78 78`.
 
-`aa`–`ee` of the response seem to carry device/protocol information.
+`aa`–`ee` of the response seem to report the firmware version, see above.
 
 ## Disable
 
