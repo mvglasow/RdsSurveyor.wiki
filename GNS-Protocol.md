@@ -60,7 +60,7 @@ It is currently unknown how to identify the protocol version (or command set) su
 
 # Protocol
 
-The GNS protocol is a binary protocol. Several versions appear to exist, of which 2.0 and 3.0 are known.
+The GNS protocol is a binary protocol. Several versions appear to exist, of which 2.0 and 3.0 are known. GNS also mentions 3.5 on their website.
 
 The 9830 TMC and 5843 appear to implement version 2.0, while the FM4 and FM9 appear to implement version 3.0.
 
