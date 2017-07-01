@@ -1,6 +1,6 @@
 The GNS protocol is a proprietary protocol used by TMC receivers manufactured by GNS. These devices come bundled with many brands of sat-nav devices and are available with different connections. (Note that some devices, despite having USB connectors, are not actually USB devices but need a converter to communicate via USB. How to connect such a device is beyond the scope of this article.)
 
-No public specification of the protocol is known, but some attempts at reverse-engineering have been made. All information here is reverse-engineered, may be inaccurate and come without any warranty. Although no cases of devices being bricked by sending random commands to them are known, there is no guarantee. Use this information at your own risk.
+No public specification of the protocol is known, but some attempts at reverse-engineering have been made. All information here is reverse-engineered, may be inaccurate and comes without any warranty. Although no cases of devices being bricked by sending random commands to them are known, there is no guarantee. Use this information at your own risk.
 
 # Hardware
 
