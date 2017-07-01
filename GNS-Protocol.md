@@ -76,22 +76,22 @@ Responses have a fixed length of 10 bytes and begin and end with 0x3F ("?"). Two
 
 ## Command Overview
 
-These are all the known commands for the 9830 and the FM9. Opcodes marked (!!!) are codes to which the device responds with something other than an error but it is not known what the opcode does.
+These are all the known commands for the 9830 and the FM9. Opcodes listed as “Invalid” for a particular device will be rejected with an error, or the device will not respond at all.
 
 | Opcode | 9830                              | FM9                               |
 |--------|-----------------------------------|-----------------------------------|
 | 0x41   | Invalid                           | Authentication(?)                 |
 | 0x43   | Manufacturer information          | Manufacturer information          |
 | 0x46   | Tune                              | Invalid                           |
-| 0x4E   | ?                                 | !!!                               |
+| 0x4E   | ?                                 | Function unknown                  |
 | 0x53   | Disable                           | Disable                           |
 | 0x56   | Enable                            | Enable                            |
 | 0x58   | ?                                 | Seek down                         |
 | 0x59   | ?                                 | Seek up                           |
 | 0x66   | Scanned frequency (response only) | Scanned frequency (response only) |
-| 0x6C   | ?                                 | Tuned channel, signal strength(?) |
+| 0x6C   | ?                                 | Tuned channel, signal strength    |
 | 0x73   | ?                                 | Tune                              |
-| 0x78   | Seek down                         | ?                                 |
+| 0x78   | Seek down                         | Invalid                           |
 | 0x79   | Seek up                           | Invalid                           |
 
 ## Enable
@@ -208,7 +208,9 @@ Sent when an error is detected. This has been observed in response to invalid op
 
 ## Authentication?
 
-This opcode has only been observed with the FM9, not with the 9830. It appears to be a kind of challenge/response authentication for the application to verify that it is talking to an authentic GNS dongle and not a clone or recorded data. This has been corroborated by intercepting communication between an application and the FM9: the application would reject the dongle unless the correct response was provided. Nothing is currently known about the algorithm, or whether it depends solely upon the challenge or possibly upon other parameters. For the purpose of getting data from the dongle, it is not required, as the dongle will talk to any application.
+Presumably causes the device to authenticate to the application, FM9 only. The dongle will function normally without going through this sequence, but applications have been reported to reject dongles which failed to authenticate properly. This has possibly implemented by GNS in their SDK to prevent its usage with dongles not produced by GNS.
+
+This opcode has only been observed with the FM9, not with the 9830. It appears to be a kind of challenge/response authentication for the application to verify that it is talking to an authentic GNS dongle and not a clone or recorded data. This has been corroborated by intercepting communication between an application and the FM9: the application would reject the dongle unless the correct response was provided. Nothing is currently known about the algorithm, or whether it depends solely upon the challenge or possibly upon other parameters (parameters supplied to the Enable command have also been implied). The fact that it takes unusually long (about 150 ms) to return a response implies that cryptographic operations may be taking place in the FM9.
 
 |          |                                 |
 |----------|---------------------------------|
@@ -239,9 +241,9 @@ In the fuzz tests, any pairings of `0x00`, `0x01`, `0x05` and `0x78` were accept
 
 Response parameters were always `00 00 00 00 00`.
 
-## Tuned channel and signal strength?
+## Tuned channel and signal strength
 
-Found by fuzzing the FM9.
+Reports the currently tuned channel and received signal strength.
 
 |          |                                 |
 |----------|---------------------------------|
@@ -251,7 +253,7 @@ Found by fuzzing the FM9.
 
 Command parameters seem to be ignored.
 
-`aa` in the response could be signal strength, values up to `0x0F` have been observed so far.
+`aa` in the response appears to be signal strength, values up to `0x0F` have been observed so far.
 
 `bb` seems to be the tuned channel.
 
