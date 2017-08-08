@@ -45,6 +45,7 @@ Responses observed so far:
 | `3F 00 00 56 05 2B 2E 0B 05 3F` | `GNS V46 - 43/05 - K5` `G0`  | 3.0  | FM9, EAN 4037735101845, ca. 2006     |
 | `3F 00 00 56 06 1F 30 0B 05 3F` | `GNS V48 - 31/06 - 0B5` `G0` | 3.0  | FM9, pre-2011                        |
 |                                 | `GNS V52 - 08/07 - OBD` `G0` | 3.0  | FM9, pre-2009*                       |
+| `3F 00 00 56 08 29 38 0C 0F 3F` | N/A (presumably GNS V56 41/08 0CF) | 3.0  | FM9BT-Y (Fakra), 2017                |
 
 *Inaccuracy, notably confusion over the letter O and digit 0, is suspected for this particular sample.
 
